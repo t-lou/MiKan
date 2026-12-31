@@ -112,7 +112,9 @@ Use the project controls in the dialog to move the task between workflow steps o
 | `raw` | Inspect and edit the project JSON saved on disk |
 | `tmp` | Inspect and edit the current in-memory project JSON |
 
-Closing a board with unsaved changes opens a prompt where you can **save** or **discard** them.
+Closing a board with unsaved changes opens a prompt where you can **save** them, discard them, or cancel and keep the board open. Quitting from the project list asks the same for every open board. A `*` in the board title marks unsaved changes.
+
+Boards scroll with the mouse wheel; hold `Shift` to scroll sideways. `Ctrl+S` saves and `Ctrl+N` creates a task (`Cmd` on macOS). Edits made in `raw` or `tmp` apply when that window is closed.
 
 ## Project files
 
@@ -148,10 +150,10 @@ Example project data:
 
 ## Development
 
-Run MiKan directly with:
+The code is in `mikan/`: `rules.py` (dates, colors, validation), `store.py` (project files) and `ui.py` (Tkinter). `main.py` only starts it. Run the tests with:
 
 ```bash
-python3 main.py
+python3 -m unittest discover tests
 ```
 
 The project uses `ruff`, `mypy`, and `pyright` configurations in `pyproject.toml` for linting and type checking.
